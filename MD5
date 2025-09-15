@@ -1,7 +1,7 @@
-db96baa58a049f307d78f21c7af062ec *DESCRIPTION
+2201c5edc853c33523a00e96dca8b764 *DESCRIPTION
 ab648f04243199e7f41f21ee42bd02d4 *LICENSE
 11485a9f121be50c313a32bbd66e543a *NAMESPACE
-a3bb6e427e24ee3ea0c693488e832664 *NEWS.md
+79df81e6d6a5a7fe547fb008d2e865a5 *NEWS.md
 f75e8c147810c2cae142ee965c6b9fb1 *R/autoplot.R
 4f96f3cfffe6a86abcd48f0050115730 *R/biometryassist-deprecated.R
 9895ec93066b9f2870f9be36dc6dbd22 *R/biometryassist-package.R
@@ -275,7 +275,7 @@ f53aeca050c6ffaf156e6e57ac2e4f01 *tests/testthat/_snaps/mct/rotation-and-axis-ro
 976dbf688fc646addbf0610639ee2e32 *tests/testthat/_snaps/summary_graph/summary-graph-of-iris-petal-length-by-species.svg
 9c81481f53f4ad0b0ebee1880d26bc57 *tests/testthat/_snaps/summary_graph/summary-graph-of-npk-yield-by-n-and-p.svg
 77c92f23c920d55889ea13f59f2b88ec *tests/testthat/_snaps/summary_graph/summary-graph-of-npk-yield-by-n-p-and-k.svg
-8442f745546cf700d4f251c5f59caac9 *tests/testthat/_snaps/utility_functions.md
+4e0a7772e8e43f008067a6a1272a6f6b *tests/testthat/_snaps/utility_functions.md
 d9f85967d199abd35880aadf43dc3f64 *tests/testthat/data/ARTool_model.Rdata
 13f98639295367e23da110c519376fa2 *tests/testthat/data/asreml_model.Rdata
 f6a5da62c8926545f0eadac765610261 *tests/testthat/data/large_data.Rdata
@@ -298,12 +298,12 @@ d6d6bec6ec83b8cc59cdf4f5823b7544 *tests/testthat/test-des.R
 a031e69eb7c72c56904796ad37fdad38 *tests/testthat/test-export_excel.R
 f5710e4f172d45b6a956acae4c9242f3 *tests/testthat/test-heatmap.R
 5f44a518e3dda1f055b24a1b518ecac7 *tests/testthat/test-logltest.R
-69088efa3f336d5cc6c6d9e3cb3d885d *tests/testthat/test-mct.R
+b2f7fc4c1ca25b50554def76e147c505 *tests/testthat/test-mct.R
 65492ac2a059fda1df85fc39afe1e408 *tests/testthat/test-resplot.R
 37ef5ae5638af3e1d68bfe864e707079 *tests/testthat/test-satab.R
 f0993444e4ac046db881237cd95e3f37 *tests/testthat/test-summary_graph.R
 29596451f161a89581ea5d308612e9dc *tests/testthat/test-use_template.R
 1857d776f3d25e0d1286779c28734fad *tests/testthat/test-utility_functions.R
 0a5803a97fbb553ea727f7dec204ceee *tests/testthat/test-variogram.r
-bedeb4674b5cb1472e601ffb7ca39766 *tests/testthat/test-zzz_install_asreml.R
+dddc852e91d7bb473cb24cb094f15ea7 *tests/testthat/test-zzz_install_asreml.R
 26897643c711ee033226c7415147564b *vignettes/installing-asreml-r.Rmd
