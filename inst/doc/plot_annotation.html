@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Adding Orientation Arrows and Annotations to Field Layout Plots</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Adding Orientation Arrows and Annotations
+to Field Layout Plots</h1>
+
+
+
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>When presenting field trial layouts, it’s often important to provide
+spatial context through orientation arrows (indicating north or other
+directions) and annotations that reference physical features of the
+field (such as boundaries, gates, or adjacent landmarks). This vignette
+demonstrates how to add these elements to field layout plots generated
+by the <code>biometryassist</code> package.</p>
+<p>The <code>biometryassist</code> package generates field layout plots
+as <code>ggplot2</code> objects, which means we can enhance them using
+standard <code>ggplot2</code> functions and extensions. This vignette
+will show you how to:</p>
+<ol style="list-style-type: decimal">
+<li>Add orientation arrows with arbitrary rotation</li>
+<li>Add text annotations outside the plotting area to label field
+features</li>
+</ol>
+</div>
+<div id="setup" class="section level2">
+<h2>Setup</h2>
+<p>First, let’s load the required packages and generate a basic
+experimental design:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(biometryassist)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(ggspatial)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co"># Generate a completely randomized design (CRD)</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>des.out <span class="ot">&lt;-</span> <span class="fu">design</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;crd&quot;</span>, </span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>  <span class="at">treatments =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>  <span class="at">reps =</span> <span class="dv">5</span>, </span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>  <span class="at">nrows =</span> <span class="dv">4</span>, </span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>  <span class="at">ncols =</span> <span class="dv">5</span>, </span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">42</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>)</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>Source of Variation                     df</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="sc">==</span><span class="er">===========================================</span></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>treatments                              <span class="dv">3</span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>Residual                                <span class="dv">16</span></span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a><span class="sc">==</span><span class="er">===========================================</span></span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a>Total                                   <span class="dv">19</span></span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>The <code>design()</code> function creates a field layout and stores
+it in <code>des.out$plot.des</code> as a <code>ggplot2</code> object. We
+can now enhance this plot with additional annotations.</p>
+</div>
+<div id="adding-an-orientation-arrow" class="section level2">
+<h2>Adding an Orientation Arrow</h2>
+<p>Orientation arrows help readers understand the spatial layout of a
+field trial relative to cardinal directions or other reference points.
+This is particularly useful when field orientation affects environmental
+conditions like sun exposure or prevailing winds.</p>
+<div id="using-ggspatial-for-north-arrows" class="section level3">
+<h3>Using ggspatial for North Arrows</h3>
+<p>The <code>ggspatial</code> package provides the
+<code>annotation_north_arrow()</code> function, which is specifically
+designed for adding directional arrows to plots. While it’s primarily
+intended for spatial data with coordinate reference systems, it works
+well for field layout plots too.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>des.out<span class="sc">$</span>plot.des <span class="sc">+</span> </span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>  <span class="fu">annotation_north_arrow</span>(</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>    <span class="at">location =</span> <span class="st">&quot;tr&quot;</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>    <span class="at">rotation =</span> <span class="dv">53</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>    <span class="at">pad_x =</span> <span class="fu">unit</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="st">&quot;cm&quot;</span>),</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>    <span class="at">pad_y =</span> <span class="fu">unit</span>(<span class="fl">0.5</span>, <span class="st">&quot;cm&quot;</span>),</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">north_arrow_fancy_orienteering</span>(</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>      <span class="at">line_width =</span> <span class="dv">1</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>      <span class="at">text_size =</span> <span class="dv">10</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>    )</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">clip =</span> <span class="st">&quot;off&quot;</span>) <span class="sc">+</span></span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">10</span>, <span class="at">r =</span> <span class="dv">50</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">l =</span> <span class="dv">10</span>, <span class="at">unit =</span> <span class="st">&quot;pt&quot;</span>))</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>Let’s break down each component of this code:</p>
+<p><strong><code>annotation_north_arrow()</code> arguments:</strong></p>
+<ul>
+<li><p><code>location = &quot;tr&quot;</code>: Places the arrow in the top-right
+corner. Other options include <code>&quot;tl&quot;</code> (top-left),
+<code>&quot;bl&quot;</code> (bottom-left), <code>&quot;br&quot;</code> (bottom-right), or
+you can specify exact coordinates as a numeric vector
+<code>c(x, y)</code>.</p></li>
+<li><p><code>rotation = 53</code>: Rotates the arrow 53 degrees
+anti-clockwise from north. This allows you to indicate the true field
+orientation. For example, if north in your field is 45 degrees clockwise
+from the top of your plot, use <code>rotation = 45</code>. Use
+<code>rotation = 0</code> if north aligns with the top of the
+plot.</p></li>
+<li><p><code>pad_x = unit(-1.5, &quot;cm&quot;)</code>: Moves the arrow
+horizontally. Negative values move it right, positive values move it
+left. This allows fine-tuning of the arrow position.</p></li>
+<li><p><code>pad_y = unit(0.5, &quot;cm&quot;)</code>: Moves the arrow vertically.
+Positive values move it down, negative values move it up.</p></li>
+<li><p><code>style = north_arrow_fancy_orienteering()</code>: Specifies
+the visual style of the arrow. Other available styles include:</p>
+<ul>
+<li><code>north_arrow_minimal()</code>: Simple arrow design</li>
+<li><code>north_arrow_nautical()</code>: Compass-style design</li>
+<li><code>north_arrow_orienteering()</code>: Classic orienteering map
+style</li>
+</ul>
+<p>Within each style function, you can customize:</p>
+<ul>
+<li><code>line_width</code>: Thickness of arrow lines</li>
+<li><code>text_size</code>: Size of the “N” label</li>
+</ul></li>
+</ul>
+<p><strong>Additional ggplot2 modifications:</strong></p>
+<ul>
+<li><p><code>coord_cartesian(clip = &quot;off&quot;)</code>: This is
+<strong>critical</strong>. By default, ggplot2 clips (cuts off) any
+elements that fall outside the plotting area. Setting
+<code>clip = &quot;off&quot;</code> allows the arrow to be drawn outside the plot
+panel, which is necessary when using padding to position it beyond the
+plot boundaries.</p></li>
+<li><p><code>theme(plot.margin = ...)</code>: Expands the margins around
+the plot to create space for the arrow. The <code>margin()</code>
+function takes four values: top, right, bottom, left. Units are
+specified with the <code>unit</code> parameter (here, points). We
+increase the right margin to <code>50pt</code> to accommodate the
+arrow.</p></li>
+</ul>
+</div>
+<div id="customizing-arrow-appearance" class="section level3">
+<h3>Customizing Arrow Appearance</h3>
+<p>You can customize the arrow style parameters to match your needs:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>des.out<span class="sc">$</span>plot.des <span class="sc">+</span> </span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="fu">annotation_north_arrow</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>    <span class="at">location =</span> <span class="st">&quot;tr&quot;</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>    <span class="at">rotation =</span> <span class="dv">30</span>,  <span class="co"># Different rotation angle</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>    <span class="at">pad_x =</span> <span class="fu">unit</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="st">&quot;cm&quot;</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>    <span class="at">pad_y =</span> <span class="fu">unit</span>(<span class="fl">0.3</span>, <span class="st">&quot;cm&quot;</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">north_arrow_minimal</span>(  <span class="co"># Different style</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>      <span class="at">line_width =</span> <span class="fl">1.5</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>      <span class="at">text_size =</span> <span class="dv">12</span></span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a>    )</span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">clip =</span> <span class="st">&quot;off&quot;</span>) <span class="sc">+</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">10</span>, <span class="at">r =</span> <span class="dv">50</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">l =</span> <span class="dv">10</span>, <span class="at">unit =</span> <span class="st">&quot;pt&quot;</span>))</span></code></pre></div>
+</div>
+</div>
+<div id="adding-field-feature-annotations" class="section level2">
+<h2>Adding Field Feature Annotations</h2>
+<p>In addition to orientation, it’s often helpful to label physical
+features of the field site, such as boundaries, access points, or
+adjacent landmarks. These annotations provide practical context for
+field operations and help with trial management.</p>
+<div id="using-annotate-for-text-labels" class="section level3">
+<h3>Using annotate() for Text Labels</h3>
+<p>The <code>annotate()</code> function allows us to add text (and other
+geometric objects) to specific locations on the plot. Unlike the north
+arrow, these annotations use the plot’s coordinate system.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>des.out<span class="sc">$</span>plot.des <span class="sc">+</span> </span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="fu">annotate</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>    <span class="st">&quot;text&quot;</span>,</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>    <span class="at">x =</span> <span class="fl">5.8</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>    <span class="at">y =</span> <span class="fu">mean</span>(des.out<span class="sc">$</span>design<span class="sc">$</span>row),</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">&quot;Boundary Road&quot;</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a>    <span class="at">angle =</span> <span class="dv">270</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="fl">0.5</span>,</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a>    <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>,</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">6</span></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a>  <span class="fu">annotate</span>(</span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a>    <span class="st">&quot;text&quot;</span>,</span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a>    <span class="at">x =</span> <span class="fl">1.5</span>,</span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a>    <span class="at">y =</span> <span class="dv">5</span>,</span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a>    <span class="at">label =</span> <span class="st">&quot;Gate&quot;</span>,</span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a>    <span class="at">hjust =</span> <span class="fl">0.5</span>,</span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a>    <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>,</span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">6</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">5.5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">4.5</span>), <span class="at">clip =</span> <span class="st">&quot;off&quot;</span>) <span class="sc">+</span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">10</span>, <span class="at">r =</span> <span class="dv">70</span>, <span class="at">b =</span> <span class="dv">20</span>, <span class="at">l =</span> <span class="dv">10</span>, <span class="at">unit =</span> <span class="st">&quot;pt&quot;</span>),</span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a>        <span class="at">legend.position=</span><span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqAAAAHgCAMAAABNUi8GAAAB5lBMVEUAAAAAACQAACwAADoAAEEAAGYAKz4AM1oAOjoAOmYAOpAATE4AXHIAZrYrACQrgIozMzM5AAA5Kxk5Kz45a146AAA6ADo6OgA6Ojo6OmY6ZmY6ZpA6ZrY6kNtMAABMACRMo6BNTU1NTW5NTY5NbqtNjsheTrJeTsJeT6Jeb9JejuFlAABlABllh25mAABmOgBmOjpmOmZmZjpmZmZmZpBmkJBmkLZmkNtmtttmtv9rMwBrxaBuTU1uTW5uTY5ubo5ubqtuq+R8TqJ8rPCHXACH5aCOTU2OTW6Obk2OyP+PKwCPo26QOgCQOmaQZjqQZmaQkGaQtraQttuQ2/+XTqKXyP+eAIaeAUKeOqeeZsWjgCSj5aCrbk2rbm6rbo6ryKur5OSr5P+yb6Ky5P+1TAC1vm62ZgC2Zjq2kDq2kGa2tra2ttu229u22/+2//++o0G+xVq+5XK+5Yq+5aDAtv/Ijk3I///NjqLN///QOkLaaxnavm7bkDrbkGbbtmbbtpDbtrbb27bb29vb2//b///g/+Lg///kq27k///mrLLm//Dv/+L9hyz9oz79vk79vl79vm7/tmb/tob/yI7/yML/25D/27b/29v/5Kv/5NL//7b//8j//9v//+H//+L//+T///D///9PSZ4DAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAWzUlEQVR4nO3djXsURbbH8dK4ggga1LkEQTS6migS2MXl+sK6C0FdNMa7aPAFvbugBkFYxIiJmguCUXwBNEIghFHs//RWdc8kE0Kk60z6zMnM9/ewmcmD2ZOu+lDdXdXT7RJCDMc1+hcg5PcCUGI6ACWmA1BiOgAlpgNQYjoAJaYDUGI6ACWmA1BiOgAlpgNQYjpxQNsJmZuCbKaJBPq6Wly3VtyQWpqzFEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFquhRAAWq6FEABaroUQAFqutQiB7r768+KB9o1kiS/vObfDCTJ5e0FAz16/zPhZYdzS/bE/WRsKXklzVKNBjr57Kf1AP3k1+KBdo1c8Da9zN7L2x9590LBQHfcFPryrSV7Pn56edxPxpaSV9Is1WCg5zsfqgPo7m8SBaCP/bavu/vR7/d1jQz7b9KhtDCgR9e50JdH1z0wNHTklueifjauVD2VNEs1FuixB/9Vzwj65s9v/KCwiw/xQP2fMJwOFwn0yPKP7vB9mX5JOzQicaXqqaRZysguvj1EIE0NqN/Fp4NnwUAr3ZiOM8UCraeSZikjQFOkhoH2+t18Beh3ekDvjPrJetTEVdIsBdBcPpPq4ScjqHIpgObIQDhN6tY4Bq30pcIxaD2VNEsB9Mbpzc7cNc7ia7ux2LP4eipplgLoDZOOnCEDGvOgaV8O7VCYB5VX0izVaKA1sQq0N/v1htOVpEifUqBh0UVHjaSSZqlFDlQY1uIXTSmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KYAC1HQpgALUdCmAAtR0KUtAHSHXxhLQn9SiNwI4xY1qxj1QN0ABCtB8aVfsS4ACNAEoQAEq7EuAAjQBKEABKuxLgAI0AShAASrsS4ACNAEoQAEq7EuAAjQBKEABKuxLgAI0AShAASrsS4ACNAEoQAEq7EuAAjQBKEABKuxLgAI0AShA9YBeOjU7XwEUoIaATvVc82G7P/wHoAAFaFF9CdCmA5qJrLxWvwUoQAFaRF8CFKAABShApX0JUIACFKCNANr2qn+ZKAEUoJaAlvvcU+F13KWv425Fnp8CKECVgCajbtlY6tS1bTl4oJRxBShArQANM/WrNzl33/FSmKdfm+uHAApQLaDJxY0pzLHk4isdaw7l+xmAAlQNaJJcOvjhWJQ4gAJUE2h8AApQPaAX+8PRZ9uawwAFqEGg2clRIPokQAFqDuhEyaWnRif7XTpVD1CAmgI6OD01P5hvkh6gAFUEWlniDMm5zAlQgKoCnVaZ80IRgAJUEWi5r2YEXZZ3OhSgAFUC6o88KyzLfRyDAtQe0Kket3TLqVOnDqzK93k5gAJUFWiYZ6rMg+aeZQIoQPWAJuUTmzo6OlbviliPLxro2ZX+H8ytXwj6MpLZ0fufCS87nFuyp3Cg0q2SAN399WfFA+0aSZJfXvNvBpLk8vbCgApyQ6CTWzs7d8qBnpHgTPsyEuiOmwLQt5bs+fjp5YUDlW6VBOgnvxYPtGvkgrfpZfZe3v7IuxcWE9ArL+xNJv+6Vwz089tFPRkL9Og6F4AeXffA0NCRW54rGqh0q+KB7v4mUQD62G/7ursf/X5f18iw/yYdSgsBWj5YTe6r7m4E9PzD/sux6hDaHt0l790j68pIoEeWf3SHB5p+SZUWC1S6VfFA3/z5jR8UdvEhHqj/E4bT4WKAlvdH3vYmD9CQMIp6nCGxPXJu/V3O3fy+pC+jkFVspoNn8UDFWyXZxasB9bv4dPAsDOioP32/d3OWJxZwov7q29uqb9tje+TsSj/WnL1b4SSpFuidBQMVb5VloL1+N18B+l0hQMt97r6cKqOAXnl+2qdwmunc+g3xP2R5BBVvlWGgvUn18LOoETRiAT4G6OTWnTPftKt1pQyo1jGodKvsAh0Ip0ndhR6DlvuKADrLZzzQM+FI7dzjL0V3pQyo0lm8eKvMAu3NztyLPYsfzfdJ+DigpztDxGfxP764QThrKAI6tENlHlS8VVaBpiNnyECR86Dl/W27Fhzo7LRHd8m59bKFJCHQsJIU6VOyi5dulVWgvVn3DqcrSbE+cx+DblrlnOvIsprrQYsEKt4oCTVZ7K3Fz7oFOBcsA9Qa0FlP+cj1hA+AAlQTqCgABShARX0J0CYDWv7y4MGFv1gEoAu6Ua0MlJMkgJoGWn6lcqHIKuduW8iLRQC6cBvVykBncrGPW98A1DDQZKLEx44BahgodxYBqGmg3JsJoJaBlqfvMQJQgJoBOrWpcqFIuGYk97X1AAWoFtCZedC2/85NDqAAVQJac7FIBDmAAlQLqCgABShARX0J0OYDWj4QTpCWbsl9NShAAaoIdJzH0ADUMNCJklt9aCwpn+x3+T/fCVCAagGdefjMKBP1ADUHtOYxNKzFA9QiUB5DA1DDQP0uvnrkOc5TPgBqD+jUxso+/kT+i5kAClAtoOVXNpfCDUL/XHLu3tz3CAUoQJWAzvrQXO4PzgEUoEpAZ33sOPdHjwEKUCWgsgAUoAAV9SVAmw7oifCJ+FeTqZcjbhM6F6g/lp13obRdsS8B2mxAxyvP6fTCck+DXm8ELffNe4rVrtiXAG0yoOEh3GPp5+WOl+q/WOT6d7xvV+xLgDYZ0GwtPv3Ecd0rSePzfOyuXbEvAdp0QMOYVw63valvLd4PxfP9eLtiXwK0yYCWszsyhRX5uoBO9cx/fNCu2JcAbTKgfr8cdsuj/muddxaZ/74P7Yp9CdBmA+phrR3zOJeN1X3B8sQ8p1ntin0J0GYDemLjzDp8/R/5GOQsvoCNamWgtReLrM3r83pAJ7LP3l3vNL5dsS8B2mxAX/7nhwtxZxEPfd47O7Ur9iVAmwyoLKzFA3TRAR2dbw+ftDtCro32Y2hGw+nRVM91j0H1/lnqDTbNOawp7heUH0NTmagfv+5ZvGID66lRq9TaQKcfQ9Ph3Jo6RlCAFlhKsf3MAa2hOljXHZbZxRdXSrH9DAOt98YNv3OSpNjAemrUKgF0YYDOH4DWWUqx/SwDvdSfeylpLtBy3+9czaTYwHpq1CoBdIaoHOjvXm6n2MB6atQqtSzQ8oEnDtfqPFDX5Xaj818KBdA6Sym2nyWgtcecXme986DzT6UCtM5Siu1nC2jl+rpM59IteWdBOUl6HaAKQMPE0JpDp1Kdt+3KrxOgqRq1Sq0LNDmeXcO5JuKWDQCtqlGr1MJAK9fTt605fOP/EqDXqFGr1NJA/bl89pmPNYcAGqdGrVKLA60xmn9PD1CAKgJNjW6qb5oJoAWWUmw/q0BDTmwCaIQatUoAjQ9AAQpQUQPrqVGrBND4ABSgABU1sJ4atUoAjQ9AAQpQUQPrqVGrBND4ABSgABU1sJ4atUotDvTSqdn5CqD51KhVam2gKs/qVGxgPTVqlQAKUIkatUqtDXQGaioz52fjAQpQgIoaWE+NWiWAAlSiRq0SQAEqUaNWCaAhgw6gcWrUKgE0Scr7HUAj1ahVAmj4bOfSUvpIxJxPmwMoQPWAXuz3w+fhwcojEXM9bQ6gANUCWg53FvEqx51bc/CDeW5BC9C5atQqtTbQqT7n2p4M7/anC0krct0CB6AA1QLaE54lm+Zkf0fe2zcAFKBaQP8Ue9sbgGZq1Cq1NlBZAApQgIoaWE+NWqWWB3qxvxR7izuAAlQNaOUmodWTeYDmVKNWqcWBTpSyWy+e7HfpWhJAc6pRq9TiQAfdijnvGgq0ayRJfnnNvxlIksvbYxtY0P+7v/5MokbwM9JSiu0X7ezsSr/zvfWLwoBO9UyPmznX4XMBPd/Z+dCnIqBdIxd82/qW7b28/ZF3L8Q2sKD/P/lVDaiwlGL7RTs7I8EZBXRa5QI+CnHy2U+T0w+LgD72277u7ke/39c1Muy/SYeCmAaO7v3d3yRaQMWlFNsv2tnnt8t85n4cd1/NCJrrQpE8QKtIBUDT+Ab2f8JwMBzZwNG9/+bPb/ygBFRcSrH9op29d0+xQP2RZ4VluW9hj0GzEbQ9JLqB/S4q/cevAPT119WAiksptl8ss3Pr73Lu5vcLBDrV45ZuOXXq1IFV+e8AngPo5NYH91bfRwPt9bupSgN/F9nAemoEP6MFtI72i2V2dqUfQc/eXdxJUjrPVJkHzT3LlGsEvfJCVWgs0N6kevjECJqWUmy/eGg/hWF0Q4FAwwMUOjo6Vsc8ay7XNNOxnTKgA+Ewv1vrGLT5gNbVfhaBCnIjoOf/+K14BO3Nzjy1zuKbDmh97RfL7Ew4/jz3+EuLDGhyurNTeAya/ssPGdCaB20uoHW2XyyzH1/cIJwLzQ30xCrnbns1mXo54omdBa4k9WY/M5yuhMS2L0Drbb9oZ+fWyxaScgMdr5wg+bP53LNMrMWzFl93ck/UuxVj5TAZerxUeXw8QHOpUavU2kCztfh0GX7cxsUi9TWwnhq1Sq0ONEzPpwueC7gWD9AFLaXYfuaAVtbiB/3uHaBRatQqtTZQv2PP7ihy34JebgfQhSyl2H72gPrBc+1YeiVTztveADRTo1apxYGe2Dhzf3rO4iPUqFVqbaC1D1FYm5scQAGqBfTlf35YeUJSBDmAAlQJqCwABShARQ2sp0atUssDLR9Y5Q9Al27J9RBEgFbVqFVqdaDj3FlEpEatUosDnSi51YfGkvLJfqaZotSoVWpxoDP3E2GiPkqNWqXWBlpzZxHW4qPUqFVqdaBF3FkEoAtaSrH9zAFNr2PKwvWgUWrUKrU40KmNlX38ifwXMwEUoFpAy69sLrm2ezf/ueTcvZt9nuBBXvnUqFVqbaC1F4uk4VGIOdWoVWptoOUvD87Oh4yg+dSoVWptoLIAFKAAFTWwnhq1SgCND0ABClBRA+upUasE0PgAFKAAFTWwnhq1SgCND0ABClBRA+upUasE0PgAFKAAFTWwnhq1SgCND0ABClBRA+upUasE0PgAFKAAFTWwnhq1SgCND0ABClBRA+upUasE0PgAFKAAFTWwnhq1SgCND0ABClBRA+upUasE0PhEAnWEXBtLQBUHG7UBwA2pRXFYUxysAVpwVwIUoAAFqCwABShAAQpQaQAKUIACFKDSABSgAAUoQKUBKEABClCASgNQgAIUoACVBqAABShAASoNQAEKUIACVBqAAhSgAAWoNAAFKEABClBpAApQgAIUoNIAFKAABShApQEoQAEKUIBKA1CAAhSgAJUGoAAFKEABKg1AAQpQgAJUGoACFKAABag0AAUoQAEKUGkAClCAAhSg0gAUoAAFKEClAShAAQpQgEoDUIACFKAAlaZ4oLu//kwH6NmVzrlbv4jvylhmR+9/JrzscG7JnqKBSjcqEmjXSJL88pp/M5Akl7cvMqBX395ZD9BPflUCekbSjz8JgO64KQB9a8mej59eXjRQ6UbFAe0aueBtepm9l7c/8u6FRQb0dGcdQHd/k2gB/fx2YVfGITu6zgWgR9c9MDR05JbnCgYq3ag4oI/9tq+7+9Hv93WNDPtv0qF08QCd/Ns/6gD65s9v/KAE9L17hF0ZB/TI8o/u8EDTL6nSQoFKN0pwDOqB+j9hOB1eTECvvvPvbBffHiKQpgX03Pq7nLv5fUFXxgGt2EwHz8KBijdKANTv4tPBc5EBPb2tzmNQLaBnV/rB5uzdCidJtUDvLBaoeKPigfb63XwF6HeLCOjk379dJEDTnFu/Ib4r6wFa9C5eulHRQHuT6uHn4hpBT3eGbAPotUCVjkGlGxULdCCcJnUvxmPQuqeZtICeCYdq5x5/Kb4rRUB1zuLFGxUJtDc7c1+UZ/GLBeiPL26QTRvKgA7t0JgHFW9UHNB05AwZWIzzoDWxDNTvCYVrLjKgYSUp0qdgFy/dqDigvVn3DqcrSbE+FztQYViLr3OrYpnJA9CCuxKgAAUoQGUBKEABClCASgNQgAIUoACVBqAABShAASoNQAEKUIACVBqAAhSgAAWoNAAFKEABClBpAApQgAIUoNIAFKAABShApQEoQAEKUIBKA1CAAhSgAJUGoAAFKEABKg1AAQpQgAJUGoACFKAABag0AAUoQAEKUGkAClCAAhSg0gAUoAAFKEClAShAAQpQgEoDUIACFKAAlQagAAUoQAEqDUABClCAAlQagAK0mYASMjcF2UwTB1SUQn//FijVlBuVOwA1X6opNyp3FIASIg9AiekAlJgOQInpAJSYTvFAJ5/9tPAaWaGtnZ07dUqd7+x8SGmrkqtvK23U6U7FrcqdwoGe19roKy/sTSb/ulejVPg3d/phjUpJcKME9JhSnbgUDfTYg/9SGkHPBzF6jay1Y5j82z90tunqO3tV6kSmiXbxSTaKKkVpBL36zr+VdvFXnu9UO0SKSFMBvfr2NqVKk1sf3KtS6PQ2rWPQcHhkcBRtJqBXnt+mVCnRGqwn//6t2klSiL3j0CYCOrlVtXVV+jKcWXd2blOolAWgBdbR83n+j9/qHe5qjaBho67+b+tNM6kBzQYbnc70tZSOQXXnQdU2Kn9YSSKmA1BiOgAlpgNQYjoAJaYDUGI6ACWmA9C6MvFfrzb6V2jymAB6sX+Vc65jy9jcvyofWKv/++QPQIuOAaDlfldJ25Nz/nLcrWjAr5Q7AC06jQda7nNtW77yb05ucu6pa//WGlD/26a/UeUVoEWn8UAH3W2HK29H3bJr9/LGgJb7ViRTPU+lr+F/AC06DQc6UWqb7uOpnuz9CT+WuqX+kDSMU9mIdbG/5Nzqw/P+3yilCnL8D/9JvwC06DQc6GjtEHkp/bq/cki6YgboRCk7SJ1zCKCcFGZ4DUO91wnQotNooJ7gtejGXdsu/3LcheE028VP9bi1fjz9wFV8NCwA1U6jgVb36jUZdPeFl4xuBrQ6zI5mf9W4TO/i03887OKLT+OBVsak0Wy3XgF46cv/2eimgZb7KoonSnPOonRTPTniJEkrjQdasVcD9OLGykHoDNDqTGnD9/FMMymn0UBnH4Omu/BwQtS2+i+HZnbx/hDUClCinEYDnX0WH4B6sivCfrxcC3TOgSppkTQcaO08aAq0qtEPmzW7+EbPL5EGpeFAa1eSLvbVAB1PD0irZ/HZydH43KUm0txpPNCwFr/mkH9zsj+dic928eUPXAVoIOlH02Ve8fESI2mrpfFAk/L+6VOgNWEsHc/eL/uguoTkiY5nK0nO9LV3pIAYAJoklw50pIvvX2Xfntjov3myMnj+Xyl9ydbidzX29yT6MQGUkPkCUGI6ACWmA1BiOgAlpgNQYjoAJaYDUGI6ACWmA1BiOgAlpgNQYjoAJaYDUGI6ACWmA1BiOgAlpgNQYjoAJaYDUGI6ACWmA1BiOv8P7/H7wv/Vxb4AAAAASUVORK5CYII=" /><!-- --></p>
+<p>Let’s examine each annotation in detail:</p>
+<p><strong>First annotation - “Boundary Road” (vertical text on
+right):</strong></p>
+<ul>
+<li><p><code>&quot;text&quot;</code>: Specifies that we’re adding a text
+annotation (other options include <code>&quot;rect&quot;</code>,
+<code>&quot;segment&quot;</code>, etc.)</p></li>
+<li><p><code>x = 5.8</code>: The x-coordinate for the text. Since our
+plot has 5 columns (numbered 1-5), placing it at 5.8 positions it
+outside the right edge of the plot.</p></li>
+<li><p><code>y = mean(des.out$design$row)</code>: Centers the text
+vertically by calculating the mean of all row numbers. This ensures the
+text is centered regardless of the number of rows.</p></li>
+<li><p><code>label = &quot;Boundary Road&quot;</code>: The text to
+display.</p></li>
+<li><p><code>angle = 270</code>: Rotates the text 270 degrees (or -90
+degrees), making it read from top to bottom. This is conventional for
+labels on the right side of plots.</p></li>
+<li><p><code>hjust = 0.5</code>: Horizontal justification. 0.5 centers
+the text horizontally relative to the x-coordinate.</p></li>
+<li><p><code>vjust = -0.5</code>: Vertical justification. Negative
+values move the text away from the plot (outward), while positive values
+would move it toward the plot. This ensures the text doesn’t overlap
+with the plot area.</p></li>
+<li><p><code>size = 6</code>: The font size for the text.</p></li>
+</ul>
+<p><strong>Second annotation - “Gate” (horizontal text on
+top):</strong></p>
+<ul>
+<li><p><code>x = 1.5</code>: Positions the text above column 1.5
+(between columns 1 and 2).</p></li>
+<li><p><code>y = 5</code>: Places it above the top row (row 4), outside
+the plotting area.</p></li>
+<li><p><code>angle</code> is not specified, so the text remains
+horizontal (0 degrees).</p></li>
+<li><p>Other parameters work similarly to the first annotation.</p></li>
+</ul>
+<p><strong>Critical settings for external annotations:</strong></p>
+<ul>
+<li><code>coord_cartesian(xlim = c(0.5, 5.5), ylim = c(0.5, 4.5), clip = &quot;off&quot;)</code>:
+<ul>
+<li><code>xlim</code> and <code>ylim</code> explicitly set the visible
+data range. This is <strong>essential</strong> because when we add
+annotations with coordinates outside the data range (like x = 5.8),
+ggplot2 would normally expand the axis limits to include these points,
+stretching the plot. By explicitly setting the limits to match our
+original plot grid (columns 0.5-5.5, rows 0.5-4.5), we prevent this
+expansion.</li>
+<li><code>clip = &quot;off&quot;</code> allows drawing outside these limits, so
+our annotations at x = 5.8 and y = 5 are still visible.</li>
+</ul></li>
+<li><code>theme(plot.margin = ...)</code>: Expands margins to create
+physical space for the text. The right margin is set to
+<code>70pt</code> to accommodate “Boundary Road”, and the top margin is
+<code>20pt</code> for “Gate”.</li>
+</ul>
+</div>
+<div id="understanding-the-coordinate-system" class="section level3">
+<h3>Understanding the Coordinate System</h3>
+<p>The field layout plot uses the row and column numbers as coordinates:
+- Columns are numbered 1 to <code>ncols</code> (here, 1 to 5) - Rows are
+numbered 1 to <code>nrows</code> (here, 1 to 4) - Each plot cell is
+centered on its integer coordinates</p>
+<p>To position annotations: - <strong>Outside right edge</strong>: Use x
+&gt; max column number (e.g., x = 5.8 when max column is 5) -
+<strong>Outside top edge</strong>: Use y &gt; max row number (e.g., y =
+5 when max row is 4) - <strong>Outside left edge</strong>: Use x &lt;
+min column number (e.g., x = 0.2 when min column is 1) - <strong>Outside
+bottom edge</strong>: Use y &lt; min row number (e.g., y = 0.2 when min
+row is 1)</p>
+</div>
+<div id="adding-multiple-features" class="section level3">
+<h3>Adding Multiple Features</h3>
+<p>You can add as many annotations as needed by chaining multiple
+<code>annotate()</code> calls:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>des.out<span class="sc">$</span>plot.des <span class="sc">+</span> </span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fl">5.8</span>, <span class="at">y =</span> <span class="fu">mean</span>(des.out<span class="sc">$</span>design<span class="sc">$</span>row), </span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">&quot;Boundary Road&quot;</span>, <span class="at">angle =</span> <span class="dv">270</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">6</span>) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fl">1.5</span>, <span class="at">y =</span> <span class="dv">5</span>, </span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">&quot;Gate&quot;</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">6</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fl">0.2</span>, <span class="at">y =</span> <span class="fu">mean</span>(des.out<span class="sc">$</span>design<span class="sc">$</span>row), </span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">&quot;Irrigation Line&quot;</span>, <span class="at">angle =</span> <span class="dv">90</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fu">mean</span>(des.out<span class="sc">$</span>design<span class="sc">$</span>col), <span class="at">y =</span> <span class="fl">0.2</span>, </span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">&quot;Drainage Ditch&quot;</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">vjust =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">5.5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">4.5</span>), <span class="at">clip =</span> <span class="st">&quot;off&quot;</span>) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">20</span>, <span class="at">r =</span> <span class="dv">70</span>, <span class="at">b =</span> <span class="dv">30</span>, <span class="at">l =</span> <span class="dv">50</span>, <span class="at">unit =</span> <span class="st">&quot;pt&quot;</span>),</span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>        <span class="at">legend.position=</span><span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+</div>
+<div id="combining-orientation-arrows-and-annotations" class="section level2">
+<h2>Combining Orientation Arrows and Annotations</h2>
+<p>You can combine both techniques to create a fully annotated field
+layout:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>des.out<span class="sc">$</span>plot.des <span class="sc">+</span> </span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="co"># Add north arrow</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="fu">annotation_north_arrow</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>    <span class="at">location =</span> <span class="st">&quot;tr&quot;</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>    <span class="at">rotation =</span> <span class="dv">45</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>    <span class="at">pad_x =</span> <span class="fu">unit</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="st">&quot;cm&quot;</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>    <span class="at">pad_y =</span> <span class="fu">unit</span>(<span class="fl">0.5</span>, <span class="st">&quot;cm&quot;</span>),</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">north_arrow_fancy_orienteering</span>(<span class="at">line_width =</span> <span class="dv">1</span>, <span class="at">text_size =</span> <span class="dv">10</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a>  <span class="co"># Add field feature annotations</span></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fl">5.8</span>, <span class="at">y =</span> <span class="fu">mean</span>(des.out<span class="sc">$</span>design<span class="sc">$</span>row), </span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">&quot;Boundary Road&quot;</span>, <span class="at">angle =</span> <span class="dv">270</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">6</span>) <span class="sc">+</span></span>
+<span id="cb6-13"><a href="#cb6-13" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fl">1.5</span>, <span class="at">y =</span> <span class="dv">5</span>, </span>
+<span id="cb6-14"><a href="#cb6-14" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">&quot;Gate&quot;</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">6</span>) <span class="sc">+</span></span>
+<span id="cb6-15"><a href="#cb6-15" tabindex="-1"></a>  <span class="co"># Apply coordinate system and theme adjustments</span></span>
+<span id="cb6-16"><a href="#cb6-16" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">5.5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">4.5</span>), <span class="at">clip =</span> <span class="st">&quot;off&quot;</span>) <span class="sc">+</span></span>
+<span id="cb6-17"><a href="#cb6-17" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">20</span>, <span class="at">r =</span> <span class="dv">70</span>, <span class="at">b =</span> <span class="dv">20</span>, <span class="at">l =</span> <span class="dv">10</span>, <span class="at">unit =</span> <span class="st">&quot;pt&quot;</span>),</span>
+<span id="cb6-18"><a href="#cb6-18" tabindex="-1"></a>        <span class="at">legend.position=</span><span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="tips-and-best-practices" class="section level2">
+<h2>Tips and Best Practices</h2>
+<div id="determining-appropriate-coordinates" class="section level3">
+<h3>Determining Appropriate Coordinates</h3>
+<p>To find the right coordinates for your annotations:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Check the design dimensions</strong>: Use
+<code>str(des.out$design)</code> to see the row and column ranges</li>
+<li><strong>Use summary functions</strong>: <code>mean()</code>,
+<code>min()</code>, and <code>max()</code> help center or position
+annotations</li>
+<li><strong>Experiment iteratively</strong>: Start with approximate
+values and adjust based on the output</li>
+</ol>
+</div>
+<div id="adjusting-margins" class="section level3">
+<h3>Adjusting Margins</h3>
+<p>If your annotations are cut off or too far from the plot:</p>
+<ul>
+<li><strong>Increase margin</strong> if text is cut off:
+<code>margin(t = 30, r = 80, ...)</code></li>
+<li><strong>Decrease margin</strong> if there’s too much white space:
+<code>margin(t = 10, r = 40, ...)</code></li>
+<li>Margins are specified as: top, right, bottom, left</li>
+</ul>
+</div>
+<div id="text-rotation-guidelines" class="section level3">
+<h3>Text Rotation Guidelines</h3>
+<ul>
+<li><code>angle = 0</code>: Horizontal text (default)</li>
+<li><code>angle = 90</code>: Vertical text, reading bottom-to-top</li>
+<li><code>angle = 270</code> or <code>angle = -90</code>: Vertical text,
+reading top-to-bottom (conventional for right-side labels)</li>
+<li><code>angle = 45</code>: Diagonal text (sometimes useful for corner
+annotations)</li>
+</ul>
+</div>
+<div id="justification-parameters" class="section level3">
+<h3>Justification Parameters</h3>
+<ul>
+<li><code>hjust = 0</code>: Left-aligned</li>
+<li><code>hjust = 0.5</code>: Center-aligned (most common)</li>
+<li><code>hjust = 1</code>: Right-aligned</li>
+<li><code>vjust = 0</code>: Bottom-aligned</li>
+<li><code>vjust = 0.5</code>: Middle-aligned</li>
+<li><code>vjust = 1</code>: Top-aligned</li>
+</ul>
+<p>For external annotations, <code>vjust</code> values outside 0-1 (like
+<code>vjust = -0.5</code>) create spacing between the text and the plot
+edge.</p>
+</div>
+</div>
+<div id="working-with-different-design-types" class="section level2">
+<h2>Working with Different Design Types</h2>
+<p>These techniques work with any design type generated by
+<code>biometryassist</code>. Here’s an example with a randomized
+complete block design (RCBD):</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="co"># Generate an RCBD</span></span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>des.rcbd <span class="ot">&lt;-</span> <span class="fu">design</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">&quot;rcbd&quot;</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="at">treatments =</span> LETTERS[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>],</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  <span class="at">reps =</span> <span class="dv">4</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>  <span class="at">nrows =</span> <span class="dv">6</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a>  <span class="at">ncols =</span> <span class="dv">4</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a>  <span class="at">brows =</span> <span class="dv">6</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>  <span class="at">bcols =</span> <span class="dv">1</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">123</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>)</span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>Source of Variation                     df</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="sc">==</span><span class="er">===========================================</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a>Block stratum                           <span class="dv">3</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="sc">---------------------------------------------</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a>treatments                              <span class="dv">5</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>Residual                                <span class="dv">15</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="sc">==</span><span class="er">===========================================</span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a>Total                                   <span class="dv">23</span></span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAqAAAAHgCAMAAABNUi8GAAABtlBMVEUAAAAAABsAACAAACUAADgAADoAAD0AAEIAAGYAGCYAMk4AOFYAOpAAYmwAZrYXbY4zMzM0ioI2PTk5ACA5ADg6AAA6ADo6AGY6LAA6OpA6kNs6p6VJwqVNTU1NTW5NTY5NbqtNjshcAABcr5heTrJeT6JiAABiTUNmAABmACBmADpmOpBmZmZmn4tmtv9mwo5mwqVuTU1uTW5uTY5ubo5ubqtuq+SBOACJGACOTU2OTW6OTY6Obk2ObquOyP+PMgCPwYuQOgCQOjqQOmaQkDqQtpCQ27aQ2/+eAGWeAIaeAUKeOqeeZsWkYgCk9Zirbk2rbm6rbo6rjk2ryKur5OSr5P+ubUOwAGWwkOKy5P+1WgC14Iu2ZgC22/+2///AAELAOqfAtv/FiiLF9ZjIjk3I///NjqLQOkLQ2//SbUPbfiDbkDrb4Ivb///gZkLgtsXg///kq27k///mrLLmrz3m9Wzm9YLm9ZjvkGXv/8Xv///0TRv0bTD0bTn0bUP+wU7+4GP+4Hf+4Iv/tmb/tob/yI7/25D/26f/27b/29v/5Kv//7b//8X//8j//9v//+L//+T///+jLxHfAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAUTElEQVR4nO3di38U1RnG8WjFekEKKlppF/Ae20qLFxRrUWwrsqDYKhqUoigoGlECKiiKSAi2iYnZ/7gzs9mQwHl3Z+ec3ffJ5Pd8Pl1YXOjDOV/OmdnZy0iLEOGMeBcgpFsASqQDUCIdgBLpAJRIB6BEOmWBriekyEA5Xp/SQEe80/IuoFDBvwFArfjPjUAF/wbCQJueKebmrGv8KxQNLngGoADt1QCgwQAUoAAFaIkGAA0GoAAFKEBLNABoMAAFKEABWqIBQIMBKEABCtASDQAaDEABClCAlmgA0GAAClCAArREA4AGA1CAAhSgJRoANBiAAhSgAC3RAKDBABSgAAVoiQYADQagAAUoQEs0AGgwAAUoQAFaogFAgwEoQAEK0BINABoMQAEKUICWaADQYCKBjrXOOQL9+pnic6/uSMDDtUIc0O+fLSo8WiOg008e7/w0DugrJ774+T1PoBuK29s/jObhWiEW6J3Z7fkooVpApxpbEgHd9837337uDfTsVw88GKEjBdDICimAtm9rAfTY5jdSraBHf3r7xGV3oGc/iNph/SsA9JosbPHFJz/HAN176lxzLG6PT6Ljy/gN1rVCki3+1k9qBzRPFND9v3zc3Be3x6fRcfNr1XUkAhpTIclJ0g1vAfTaHL2cnydF7fH+y1dNVtDvHolZQusJdO+p4o+I2uOT6HjV/xg0qkIKoBfOxyyh9QS6v6AZt8f7n0LX5CweoNdlYXOP2+P9n4SsyfOgtTqLX5IIoJ2lcyw7VfICWpwebIiwcTbNlaS4CklOkmJ81hNokvhfCOdaPEABWqIBQIMBKEABCtASDQAaDEABClCAlmgA0GAAClCAArREA4AGA1CAAhSgJRoANBiAAhSgAC3RAKDBABSgAAVoiQYADQagAAUoQEs0AGgwAAUoQAFaogFAgwEoQAEK0BINABoMQAEKUICWaADQYAAKUIACtEQDgAYDUIACFKAlGgA0GIACFKAALdEAoMEAFKDqQJ3T8i6gUMG/gTDQhz3jv3hc8K+gsIYDFKDdGwA0GIACFKAALdEAoMEAFKAABWiJBgANBqAABShASzQAaDAABShAAVqiAUCDAShAAQrQEg0AGgxAAQpQgJZoANBgAApQgAK0RAOABgNQgAIUoCUaADQYgAIUoAAt0QCgwQAUoAAFaIkGAA0GoAAFKEBLNABoMAAFKEABWqIBQIMBKEABCtASDQAaDEABClCAlmgA0GAACtDaAn3oUPvP+MgN6PfPFp9t+Wg8D9cKUUC/fqYocEd9gE5vbzR2de7EAT0TQTMN0Duz2/MJeLhWiAS6obi9/cOaAJ197mBr+omDC/fqALR9G8fDtUICoGe/euDBmgCduj+7OdZZQgFaE6BnP4jZ5JWA5slX0QxnnhoAPX/rJxE60mzxURWSAP0yZo8XAzp/YEfnpwlOkqKUJjlDueGtCB1pTpKiKqQBevNrdQE6u3PRZy22+O8eiV+/XCuwgi7L9PZdV+/UAeiF8/Hrl2uFJEBfrcsx6DKfAK0L0PqcxU808nAWv5yHawWeB7Wz0oEWZyhRPtOcJMX/E6kOtCiwIYJnXYGmiP+FcK7FAxSgJRoANBiAAhSgAC3RAKDBABSgAAVoiQYADQagAAUoQEs0AGgwAAUoQAFaogFAgwEoQAEK0BINABoMQAEKUICWaADQYAAKUIACtEQDgAYDUIACFKAlGgA0GIACFKAALdEAoMEAFKAABWiJBgANBqAABShASzRQBDq3e6SddWE9//1PD172AwDaHw//BopA81y5Z0+F/9TzAQDtj4d/A4AGA1CAlgF65d5/jNxyJN/ybzmS3duYbfub8ttNV+7558aFn29rHxNkD2j/4rbiAe0HbwNoHA//BuJAN67L+WU342tPzoxm3sZvOZL/pysb155sjY/kNzng9gPav7jwgPz3X9l4rVCA9sfDv4E60EzYZL56Zjr/d7L9622g2xb+a3av84DO/eIB9x4J/bF9AHVOy7uAQgX/Br2A5rfj7YduyqhmP6zZc3WBXLjpPKBzv/jxcPBJgD6AOv/TbTmv4e1FvOkZhQalgK49WfzSzOiaPYsL5DKgCw9YBjR/fHHkClCAVm9QBujkmvZJ+WTucDKwgnYecA3QYtsHKEBjGpQBOrc7k5khzB1e2bhmT85uGdDOAzr38wcUx6XXP98EUID21aAM0OJZpDXtw8o1L2f4Do+sWwa084DF+9kDFo5Xr/1jAQrQvhoIX4sHqD8P/wYABWgXHv4NAArQLjz8GwAUoF14+DcAKEC78PBvAFCAduHh3wCgAO3Cw78BQAHahYd/gzBQ66UlAAXokBsYQI2HAxSgQ24AUICaUWgAUICaUWgAUICaUWgAUICaUWgAUICaUWgAUICaUWhQDejMH3p8dANAAZqmQTWgk3/aBFCADqNBJaBzL738x5MABegQGlQCeuW+k4ev+1AbgAJ0AA0qAR3f1Jo0PpkRoABN2qAK0OLjQ6/7SAaAAnQADaoAzXb4VqviHg9QgPbVoArQ8dxmxT0eoADtq0EFoHN/z3f3ik+FAhSgfTWo4ZWkr58pXlx9hyPQhw61/xYfuQIda52L+e0JgCZoIAR0qtHYcjwJ0A3F7e0fOgI9E0MzDdBXTnzx83sRvz8eaIoGOkCnnzzemrg/GdCzXz3w4OoGuu+b97/9POL3xwNN0UAHaAdpKqBnP4jZ5GsA9OhPb5+4HPH744GmaKAFtL2Crs8TD/TLmD1+5QPde+pccyxuh1VooAR0evvmg52fpwB682t+QIu/RJzSSB77f/m4uS9uh1VooPW249nnOkJZQWOBHr2cn6VE7bAKDQygxteSDBpo69iudEBfXdXHoHtPFeMYtcMqNNABOrX1dNIVdJWfxe8vYMTtsAoNdIC2JhqNhMegq/x50IWtNW6HVWggBHRZ4q8kbYjgufKBdhausexEJYKHf4MaAk0SrsU3pa/FAxSgAAUoQHs2qAK0+KLt679pG6AATd+gEtB7g18iB1CApm9QGejcSwAF6OAbVF9B76v0zniAArSvBtWPQdcCFKCDb1B9i99d6SwJoADtq0FloBXfdwxQgPbVoDJQ3tUJ0GE04HlQgHbh4d+AK0kA7cLDvwFAAdqFh38DgAK0Cw//BgAFaBce/g0ACtAuPPwbeAKdGbWfCgAoQJvubzsuPgk3/FG4AAVoswvQS8EMZIuf2x0SClCANhWATo6MBL/RBqAAbboDzbZ466PuAQrQpjfQmVH7cilAAdr0BtpqHTZfVQpQgDb9gRYvPAkuowAFaFMBaJbDnMUD1GzgCrT9ur3gaTxAAdqsDnQyyXuSZkbDTzEBFKCLDSoBHc835cOVhHItHqB9NagCtP1uj2rvmlsOdNza4XOgzjGv966mCv4NqgCdrLa7Xw+0WIlnRo1j0PALVoYU/8Wj6b+IFw3CFIaUikArfhX3tUAXnqifNM7iAQrQakArfqgIQAHab5yPQdniAdo93mfxXU+SAApQ3+dBuwWgAL1UHWj1LP0juh0kABSgl7yB9ni5HUAB6nwtftw+TAAoQC95A50ZbV8s4GkmgBqReLldMAAF6KUuQI0AFKAaQI2X+AAUoAAFKEABClCAAhSgAAUoQAEKUIACFKAABejqADqkr6EBKEArAi2+yKvLS5EAClB3oBXfmQRQgA4JaLXvQgQoQIcEdO4lgAJUGCgrKEClgVb7fBGAAnQ4QDmLB6gsUJ4HBagy0JgAFKAABShAlYF+/2zxBqpHXYGOtc65An3oUHsgP3IE+mk2Cze+WCOg8wd2pQF6Z3Z7PkpoLNBXTnzx83u+QM9E0EwB9McXbvssR/p4fYBONBICbd96Ad33zfvffr66gb6T+8yEtn9IDNTlbcfTTz1fG6BHf3r7xOVVDfTiaMzS2QvoX4IZLND5199sb/Hr88Rv8bd+4gd076lzzbHIPX6FA/3hrqijT0GgEzuSHYMWy/0Nb/kB3f/Lx819kXt8kpOkKKVxQO9+t15Ap58+nfQk6btHYpbQSKBHL+fnSXF7PCuoFtCJRp4dyYBeOB+zhMYB3Xuq+EvE7fErHGjnGPTiYxFQlYC2Ej/N5Al0f0Ezco9f4UA7p++f3hSx1dcZqONZ/MLmHrnHr3SgA30e1AfokiQ4SYrxGQe0s3SOZadKqxfopUvvDO5K0ooGmiJci08AND7VgLZfbremygvqAQrQIQC9N/CZ3QAFKEABClCAAnTFAy2OQfmmOYCqAmUFBShAAQpQgAK0lkCLY9Bq7zsGKEAHDjQmAAUoQAEKUIACFKAABShAAboSgfJtxwCVBmoUBihAAQpQgAIUoCUCUIACFKAArRqAAhSgAAVo1QAUoAAdAND2y+02ARSgokB5wTJAAQpQgAIUoN2yYoHmx6DrBg7UOeYrZlZTBf8Gwito+CV/Q0oxN64NBCooNACoNTLecyNQQaEBQK2R8Z4bgQoKDQBqjYz33AhUUGggfCXJeWS850aggkIDgFoj4z03AhUUGgDUGhnvuRGooNAAoNbIeM+NQAWFBgC1RsZ7bgQqKDQQftux88h4z41ABYUGYaCDC0BXUAWFBgC1RsZ7bgQqKDQAqDUy3nMjUEGhAUCtkfGeG4EKCg0Aao2M99wIVFBoAFBrZLznRqCCQgOAWiPjPTcCFRQaANQaGe+5Eaig0ACg1sh4z41ABYUGALVGxntuBCooNACoNTLecyNQQaEBQK2R8Z4bgQoKDQBqjYz33AhUUGgAUGtkvOdGoIJCA4BaI+M9NwIVFBoA1BoZ77kRqKDQAKDWyHjPjUAFhQYAtUbGe24EKig0AKg1Mt5zI1BBoQFArZHxnhuBCgoNAGqNjPfcCFRQaFBHoH/+bfs9qL/+fczIxMxNigYCFRQaCAGdaDQaW44v3IkD+pvqQ7I4MnFzE99AoIJCAyGgx3YtuQNQgQoKDXSAzr9+cMk9gApUUGigA3R2Z7bFF4vo+jzuI+M9NwIVFBroAJ1+4uCSVTTFSVLM+KQ5P4iaIf8KCg10gBZZPA5lBRWooNAAoNbIeM+NQAWFBjpAp7aebs3/i6eZhCooNNABmj8PunnxRB6gAhUUGggBXZYUJ0m/+l3MyKQ4P4hpIFBBoUEdgaaI/2VogQoKDQBqjYz33AhUUGgAUGtkvOdGoIJCA4BaI+M9NwIVFBoA1BoZ77kRqKDQAKDWyHjPjUAFhQYAtUbGe24EKig0AKg1Mt5zI1BBoQFArZHxnhuBCgoNAGqNjPfcCFRQaABQa2S850aggkIDgFoj4z03AhUUGgDUGhnvuRGooNAAoNbIeM+NQAWFBgC1RsZ7bgQqKDQAqDUy3nMjUEGhAUCtkfGeG4EKCg0Aao2M99wIVFBoAFBrZLznRqCCQgOAWiPjPTcCFRQaANQaGe+5Eaig0ACg1sh4z41ABYUGALVGxntuBCooNACoNTLecyNQQaEBQK2R8Z4bgQoKDQBqjYz33AhUUGgAUGtkvOdGoIJCA4BaI+M9NwIVFBoA1BoZ77kRqKDQQBioc1reBRQq+DcQBnrJM8XcuDYQqFA0eNgzAO06N64NBCoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1A5ABSoA1E4c0E9HRkZufDF6blwbCFSIA/rQofZUflQXoPMHGpsPdu7EAP3xhds+y+fn8di5cW0gUCEW6JkImoJAj+1qTW09vXAnBug7+dRkk9P+IWJuXBsIVADo0sz+9fiSexFAL45GLVxL5sa1gUAFgC7N9NP/Xtji1+epPjc/3BV37Hd1blwbCFQA6NJMb9+VIU2wxf9w97uJ5sa1gUCFJCdJUUqlgGY4Z5/rnCWxggpUYAVdmtm/JQLaOfy6+FjEHCU5AIxqIFABoMtyLNEW3zlz/fSmiF0u7hQ6RQOBCgBdltmdjS2LJ/I8DypQAaB24q4kveN+JSm+gUAFgNrhWrxABa7F2wGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2gGoQAWA2smAOqflXUChgn8DgFrxnxuBCv4NZIESUmSgHK9PWaDRGfZfTLGBQAX/Bn0GoKurgn+DPgPQ1VXBv0GfGRpQQqoEoEQ6ACXSASiRDkCJdIYFdPrJ470fNMj//+2Nxi7XBq2pxpLvnXLK/AHnQeg7QwI65Tw3+Xc6Tj9xsPcDB5f8n+jE/Z4Nskx4/yvtO8MBemzzG74r6FQu45j75LjvI0897z4GfWa1bPGt1pJvxnWL8wo6//qbbPFG/IHOH9jh3GB6+2bffyITOzgGteIOdHant8+W9yI+/fRpgFrxBjq9XWJmXA+DJxp5BP6d9pNVAlTA59TW0/6HwaygVpyBthcP38nJOjgfgwKUkMQBKJEOQIl0AEqkA1AiHYAS6QC071y5Z493hVUUgPYdgA4zAO07AB1mANo7c7tHRtZd/RGgwwxAe2Zu97rWzOi24sf8fwAdZgDaMx2Qk7ccKW4AOswAtGcKmPmPa08WWgE6zAC0ZwDqGYD2zOIWv2YPW/zQA9Ce6ZwccZLkEYD2Dk8zOQagRDoAJdIBKJEOQIl0AEqkA1AiHYAS6QCUSAegRDoAJdL5P6vEjNEnUI8/AAAAAElFTkSuQmCC" /><!-- --></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co"># Add annotations</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>des.rcbd<span class="sc">$</span>plot.des <span class="sc">+</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="fu">annotation_north_arrow</span>(</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>    <span class="at">location =</span> <span class="st">&quot;tr&quot;</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>    <span class="at">rotation =</span> <span class="dv">0</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>    <span class="at">pad_x =</span> <span class="fu">unit</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="st">&quot;cm&quot;</span>),</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>    <span class="at">pad_y =</span> <span class="fu">unit</span>(<span class="fl">0.5</span>, <span class="st">&quot;cm&quot;</span>),</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a>    <span class="at">style =</span> <span class="fu">north_arrow_minimal</span>(<span class="at">line_width =</span> <span class="dv">1</span>, <span class="at">text_size =</span> <span class="dv">10</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">&quot;text&quot;</span>, <span class="at">x =</span> <span class="fl">4.8</span>, <span class="at">y =</span> <span class="fu">mean</span>(des.rcbd<span class="sc">$</span>design<span class="sc">$</span>row),</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a>           <span class="at">label =</span> <span class="st">&quot;Access Road&quot;</span>, <span class="at">angle =</span> <span class="dv">270</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">4.5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">6.5</span>), <span class="at">clip =</span> <span class="st">&quot;off&quot;</span>) <span class="sc">+</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">10</span>, <span class="at">r =</span> <span class="dv">60</span>, <span class="at">b =</span> <span class="dv">10</span>, <span class="at">l =</span> <span class="dv">10</span>, <span class="at">unit =</span> <span class="st">&quot;pt&quot;</span>))</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p>Note how the coordinate limits (<code>xlim</code> and
+<code>ylim</code>) are adjusted to match the dimensions of this design
+(4 columns, 6 rows).</p>
+</div>
+<div id="troubleshooting" class="section level2">
+<h2>Troubleshooting</h2>
+<div id="problem-annotation-is-cut-off" class="section level3">
+<h3>Problem: Annotation is cut off</h3>
+<p><strong>Solution</strong>: Increase the relevant plot margin using
+<code>theme(plot.margin = margin(...))</code>. Ensure margins are large
+enough to accommodate your text.</p>
+</div>
+<div id="problem-plot-is-stretched-or-distorted" class="section level3">
+<h3>Problem: Plot is stretched or distorted</h3>
+<p><strong>Solution</strong>: When using <code>annotate()</code> with
+coordinates outside the plot range, always specify explicit limits in
+<code>coord_cartesian(xlim = ..., ylim = ...)</code> to prevent
+automatic axis expansion.</p>
+</div>
+<div id="problem-north-arrow-is-not-visible" class="section level3">
+<h3>Problem: North arrow is not visible</h3>
+<p><strong>Solution</strong>: 1. Check that
+<code>coord_cartesian(clip = &quot;off&quot;)</code> is included 2. Verify that
+plot margins are large enough 3. Adjust <code>pad_x</code> and
+<code>pad_y</code> values to position the arrow within the margin
+area</p>
+</div>
+<div id="problem-text-orientation-is-wrong" class="section level3">
+<h3>Problem: Text orientation is wrong</h3>
+<p><strong>Solution</strong>: Adjust the <code>angle</code> parameter: -
+For right side labels reading upward: <code>angle = 90</code> - For
+right side labels reading downward (conventional):
+<code>angle = 270</code> - For left side labels: reverse these
+angles</p>
+</div>
+</div>
+<div id="conclusion" class="section level2">
+<h2>Conclusion</h2>
+<p>Adding orientation arrows and field feature annotations to your
+experimental design plots enhances their utility for field management,
+reporting, and publication. The combination of
+<code>ggspatial::annotation_north_arrow()</code> for directional
+reference and <code>ggplot2::annotate()</code> for custom labels
+provides flexible tools for creating publication-ready field layout
+diagrams.</p>
+<p>Remember the key principles: - Use
+<code>coord_cartesian(clip = &quot;off&quot;)</code> to allow drawing outside the
+plot panel - Set appropriate <code>plot.margin</code> values to create
+space for external elements - For <code>annotate()</code>, explicitly
+set <code>xlim</code> and <code>ylim</code> to prevent axis stretching -
+Experiment with positioning and adjust iteratively</p>
+</div>
+<div id="further-reading" class="section level2">
+<h2>Further Reading</h2>
+<ul>
+<li><a href="https://ggplot2.tidyverse.org/">ggplot2
+documentation</a></li>
+<li><a href="https://paleolimbot.github.io/ggspatial/">ggspatial package
+documentation</a></li>
+<li>biometryassist package vignettes for experimental design
+options</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
