@@ -5,29 +5,36 @@ knitr::opts_chunk$set(
   eval = FALSE
 )
 
-## -----------------------------------------------------------------------------
-# install.packages("biometryassist")
-# biometryassist::install_asreml()
-# asreml::asreml.license.activate()
 
 ## -----------------------------------------------------------------------------
-# install.packages("biometryassist")
+install.packages("biometryassist")
+biometryassist::install_asreml()
+asreml::asreml.license.activate()
+
 
 ## -----------------------------------------------------------------------------
-# library(biometryassist)
+install.packages("biometryassist")
+
 
 ## -----------------------------------------------------------------------------
-# if(!require(rlang) | !require(curl)) install.packages(c("rlang", "curl"))
-# source("https://raw.githubusercontent.com/biometryhub/biometryassist/main/R/install_asreml.R")
+library(biometryassist)
+
 
 ## -----------------------------------------------------------------------------
-# install_asreml()
+if(!require(rlang) | !require(curl)) install.packages(c("rlang", "curl"))
+source("https://raw.githubusercontent.com/biometryhub/biometryassist/main/R/install_asreml.R")
+
 
 ## -----------------------------------------------------------------------------
-# library(asreml)
-# asreml.license.activate()
+install_asreml()
+
 
 ## -----------------------------------------------------------------------------
-# update_asreml()
-# install_asreml(force = TRUE) # Equivalent to the above
+library(asreml)
+asreml.license.activate()
+
+
+## -----------------------------------------------------------------------------
+update_asreml()
+install_asreml(force = TRUE) # Equivalent to the above
 

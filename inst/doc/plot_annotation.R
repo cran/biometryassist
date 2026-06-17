@@ -6,6 +6,7 @@ knitr::opts_chunk$set(
   fig.height = 5
 )
 
+
 ## ----setup, message=FALSE-----------------------------------------------------
 library(biometryassist)
 library(ggplot2)
@@ -20,6 +21,7 @@ des.out <- design(
   ncols = 5, 
   seed = 42
 )
+
 
 ## ----north_arrow--------------------------------------------------------------
 des.out$plot.des + 
@@ -36,6 +38,7 @@ des.out$plot.des +
   coord_cartesian(clip = "off") +
   theme(plot.margin = margin(t = 10, r = 50, b = 10, l = 10, unit = "pt"))
 
+
 ## ----north_arrow_custom, eval=FALSE-------------------------------------------
 # des.out$plot.des +
 #   annotation_north_arrow(
@@ -50,6 +53,7 @@ des.out$plot.des +
 #   ) +
 #   coord_cartesian(clip = "off") +
 #   theme(plot.margin = margin(t = 10, r = 50, b = 10, l = 10, unit = "pt"))
+
 
 ## ----field_annotations--------------------------------------------------------
 des.out$plot.des + 
@@ -76,6 +80,7 @@ des.out$plot.des +
   theme(plot.margin = margin(t = 10, r = 70, b = 20, l = 10, unit = "pt"),
         legend.position="none")
 
+
 ## ----multiple_annotations, eval=TRUE------------------------------------------
 des.out$plot.des + 
   annotate("text", x = 5.8, y = mean(des.out$design$row), 
@@ -89,6 +94,7 @@ des.out$plot.des +
   coord_cartesian(xlim = c(0.5, 5.5), ylim = c(0.5, 4.5), clip = "off") +
   theme(plot.margin = margin(t = 20, r = 70, b = 30, l = 50, unit = "pt"),
         legend.position="none")
+
 
 ## ----combined_example---------------------------------------------------------
 des.out$plot.des + 
@@ -109,6 +115,7 @@ des.out$plot.des +
   coord_cartesian(xlim = c(0.5, 5.5), ylim = c(0.5, 4.5), clip = "off") +
   theme(plot.margin = margin(t = 20, r = 70, b = 20, l = 10, unit = "pt"),
         legend.position="none")
+
 
 ## ----rcbd_example-------------------------------------------------------------
 # Generate an RCBD
