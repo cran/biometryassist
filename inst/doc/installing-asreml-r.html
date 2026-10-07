@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -10,10 +10,13 @@
 <title>Installing ASReml-R</title>
 <style>
 
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -217,7 +220,7 @@ text-decoration: underline; }
   <ul>
   <li><a href="#note-licencing-asreml-r" id="toc-note-licencing-asreml-r">Note: Licencing ASReml-R</a>
   <ul>
-  <li><a href="#licence" id="toc-licence">Licence key for University of Adelaide Staff and Students</a></li>
+  <li><a href="#licence" id="toc-licence">Licence key for Adelaide University Staff and Students</a></li>
   </ul></li>
   <li><a href="#package-method" id="toc-package-method">Package method</a></li>
   <li><a href="#function-only-method" id="toc-function-only-method">Function Only Method</a></li>
@@ -242,10 +245,10 @@ Quick Version
 <h2 id="note-licencing-asreml-r">Note: Licencing ASReml-R</h2>
 <p>ASReml-R is a proprietary R package which is sold and supported by <a href="https://vsni.co.uk/">VSN International</a>, and requires a licence code to activate and run. This licence code is checked for validity via the internet, and may require opening some network ports on your computer to successfully activate. Further information about the licence requirements can be obtained from <a href="https://vsni.co.uk/licensing/">VSNi directly</a>.</p>
 <p>The developers of biometryassist do not provide support for <code>ASReml-R</code> via way of bug reports or software patches, and any problems with the ASReml-R software should be directed to <a href="https://vsni.co.uk/">VSN International</a>. These installation instructions are provided on a best-effort basis and any problems with the steps in this <em>installation guide</em> should be reported to the <a href="https://github.com/biometryhub/biometryassist/issues/new">developers of biometryassist</a>.</p>
-<h3 id="licence">Licence key for University of Adelaide Staff and Students</h3>
-<p>As of June 2023, the University of Adelaide has unlimited licence codes until June 2026 for university staff, students and affiliates, thanks to funding provided by the Grains Research and Development Corporation, via the Analytics for the Australian Grains Industry (AAGI) project.</p>
-<p>To access the University of Adelaide licence key, please complete this form: https://forms.office.com/Pages/ResponsePage.aspx?id=QN_Ns1SWJkqGoXecUfacSFFynOaV3gFMjBxPWBG-lVFUMzIyMjc3MjExVVk3WUFFOUkyNEJNMllaTC4u</p>
-<p>You will receive an email with a licence key if you hold a valid University of Adelaide account.</p>
+<h3 id="licence">Licence key for Adelaide University Staff and Students</h3>
+<p>As of June 2023, Adelaide University has unlimited licence codes until June 2027 for university staff, students and affiliates, thanks to funding provided by the Grains Research and Development Corporation, via the Analytics for the Australian Grains Industry (AAGI) project.</p>
+<p>To access the Adelaide University licence key, please complete this form: <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=QN_Ns1SWJkqGoXecUfacSFFynOaV3gFMjBxPWBG-lVFUMzIyMjc3MjExVVk3WUFFOUkyNEJNMllaTC4u" class="uri">https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=QN_Ns1SWJkqGoXecUfacSFFynOaV3gFMjBxPWBG-lVFUMzIyMjc3MjExVVk3WUFFOUkyNEJNMllaTC4u</a></p>
+<p>You will receive an email with a licence key if you hold a valid Adelaide University account.</p>
 <h2 id="package-method">Package method</h2>
 <p>The easiest way to install ASReml-R is to use the <code>biometryassist</code> package, which includes an automated <code>install_asreml()</code> function. This function will detect the appropriate version of R and your operating system, and download the matching version of asreml. If you’d rather not install the full package for this one function, you can simply source the function from the public GitHub repository instead, and run the function. See <a href="#function-only-method">Function Only Method</a>.</p>
 <p>The <code>biometryassist</code> package is on CRAN, so can be installed using the regular method:</p>
