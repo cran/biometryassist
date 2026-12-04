@@ -1,7 +1,7 @@
 Type: Package
 Package: biometryassist
 Title: Functions to Assist Design and Analysis of Agronomic Experiments
-Version: 1.5.1
+Version: 1.5.2
 Authors@R: 
     c(person(given = "Sharon",
              family = "Nielsen",
@@ -17,6 +17,9 @@ Authors@R:
              email = "biometrytraining@adelaide.edu.au"),
       person(given = "Michael",
              family = "Mumford",
+             role = "ctb"),
+      person(given = "William",
+             family = "Pincombe",
              role = "ctb"),
       person(given = "Adelaide University",
              role = c("cph", "fnd"),
@@ -49,16 +52,17 @@ Config/testthat/edition: 3
 Config/testthat/parallel: true
 Encoding: UTF-8
 VignetteBuilder: quarto
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
 NeedsCompilation: no
-Packaged: 2026-10-07 12:38:12 UTC; holly
+Packaged: 2026-12-04 11:41:17 UTC; holly
 Author: Sharon Nielsen [aut],
   Sam Rogers [aut, cre],
   Annie Conway [aut],
   Michael Mumford [ctb],
+  William Pincombe [ctb],
   Adelaide University [cph, fnd] (https://adelaide.edu.au/),
   Grains Research and Development Corporation [cph, fnd]
     (https://grdc.com.au/)
 Maintainer: Sam Rogers <biometrytraining@adelaide.edu.au>
 Repository: CRAN
-Date/Publication: 2026-10-07 16:50:13 UTC
+Date/Publication: 2026-12-04 13:50:02 UTC
